@@ -75,3 +75,27 @@ Extend the Triangle struct with Packable protocol:
       }
       
     }
+
+Now lets pack some triangle:
+
+        let packed = pack(triangle.messagePackValue())
+        let data = packed.withUnsafeBufferPointer({ buffer in
+            return NSData(bytes: buffer.baseAddress, length: buffer.count)
+        })
+        
+        do {
+            try data.writeToURL(someURL, options: [.DataWritingAtomic])
+        } ...
+
+Let unpack some data to final structs:
+
+    if let data = NSData(contentsOfURL: cachedURL)
+    {
+      do {
+        let bytes = data.bytes()
+        let value = try unpack(bytes)
+        let triangle = Triangle(value: value)
+        // ... do whatever with triangle
+      } catch let e as NSError {
+     }
+
