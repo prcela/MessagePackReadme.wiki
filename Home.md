@@ -21,7 +21,7 @@ Define the **packing** behavior with following protocol:
       func messagePackValue() -> MessagePackValue
     }
 
-Init function creates a struct from packed value, while the messagePackValue() packs the struct into packed value.
+Init function unpacks the native struct from a packed value, while the messagePackValue() packs the struct into packed value.
 
 Extend the Point struct with Packable protocol:
 
