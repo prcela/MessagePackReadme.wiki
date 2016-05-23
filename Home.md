@@ -99,3 +99,20 @@ Let unpack some data to final structs:
       } catch let e as NSError {
      }
 
+For the code purity, the bytes converting function is isolated as the NSData extension:
+
+    extension NSData
+    {
+      func bytes() -> [Byte]
+      {
+        let count = length / sizeof(Byte)
+        
+        // create array of appropriate length:
+        var byteData = [Byte](count: count, repeatedValue: 0)
+        
+        // copy bytes into byte array
+        getBytes(&byteData, length:count * sizeof(Byte))
+        
+        return byteData
+      }
+    }
