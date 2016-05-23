@@ -89,7 +89,7 @@ Now lets pack some triangle:
 
 Let unpack some data to final structs:
 
-    if let data = NSData(contentsOfURL: cachedURL)
+    if let data = NSData(contentsOfURL: sameURL)
     {
       do {
         let bytes = data.bytes()
