@@ -6,11 +6,25 @@ For this concept let use a simple structure that is contained as array in parent
        var id: Int64
        var x: Double
        var y: double
+
+      init(id: Int64, x: Double, y: Double)
+      {
+        self.id = id
+        self.x = x
+        self.y = y
+      }
     }
 
     struct Triangle {
       let id: Int64
       let points: [Point]
+
+      init(id: Int64, points: [Point])
+      {
+        self.id = id
+        self.points = points
+      }
+
     }
 
 Define the **packing** behavior with following protocol:
@@ -53,6 +67,8 @@ Extend the Triangle struct with Packable protocol:
       let id: Int64
       let points: [Point]
 
+      ...
+
       init(value: MessagePackValue)
       {
         var gen = value.arrayValue!.generate()
@@ -76,28 +92,31 @@ Extend the Triangle struct with Packable protocol:
       
     }
 
-Now lets pack some triangle:
+Now lets pack some triangle struct into data:
 
-        let packed = pack(triangle.messagePackValue())
-        let data = packed.withUnsafeBufferPointer({ buffer in
-            return NSData(bytes: buffer.baseAddress, length: buffer.count)
-        })
-        
-        do {
-            try data.writeToURL(someURL, options: [.DataWritingAtomic])
-        } ...
+      let p0 = Point(id: 1, x: 2, y: 3)
+      let p1 = Point(id: 2, x: 5, y: 6)
+      let p2 = Point(id: 3, x: 5, y: 7)
+      let t = Triangle(id: 7, points: [p0,p1,p2])
+    
+      let packed = pack(t.messagePackValue())
+      let data = packed.withUnsafeBufferPointer({ buffer in
+        return NSData(bytes: buffer.baseAddress, length: buffer.count)
+      })
 
-Let unpack some data to final structs:
+Now you have the data ready for writing to file, sending over the net, or similar.
 
-    if let data = NSData(contentsOfURL: sameURL)
-    {
-      do {
+Let us unpack the pack data into triangle
+    
+    do {
         let bytes = data.bytes()
         let value = try unpack(bytes)
         let triangle = Triangle(value: value)
-        // ... do whatever with triangle
-      } catch let e as NSError {
-     }
+        print("y coord of last point in tringle: \(triangle.points.last!.y)")
+    } catch let e as NSError
+    {
+        print(e.description)
+    }
 
 For the code purity, the bytes converting function is isolated as the NSData extension:
 
