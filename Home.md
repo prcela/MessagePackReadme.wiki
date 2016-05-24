@@ -1,4 +1,6 @@
-## Un/packing complex hierarchy with [a2/MessagePack.swift](https://github.com/a2/MessagePack.swift)
+## Un/packing complex hierarchy with [MessagePack](http://msgpack.org/index.html) serialization format.
+
+This readme file is a small helper for using swift project [a2/MessagePack.swift](https://github.com/a2/MessagePack.swift)
 
 For this concept let use a simple structure that is contained as array in parent structure. 
 
